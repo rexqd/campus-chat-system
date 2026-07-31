@@ -1,0 +1,76 @@
+server:
+  port: 18080  # 使用不常用的端口以避免冲突
+
+# 数据库配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/chat?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=false&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=false}
+  main:
+    allow-circular-references: true
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    baseline-on-migrate: true
+    baseline-version: 1
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+# 配置mybatis实体和xml映射
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.entity
+  configuration:
+    map-underscore-to-camel-case: true  # 开启下划线转驼峰
+
+# 分页
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+  params: count=countSql
+  # 文件上传的前缀url
+  fileBaseUrl: ${FILE_BASE_URL:http://localhost:18080}
+
+app:
+  bootstrap:
+    admin-username: ${BOOTSTRAP_ADMIN_USERNAME:}
+    admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+  auth:
+    cookie-secure: ${AUTH_COOKIE_SECURE:false}
+    cookie-same-site: ${AUTH_COOKIE_SAME_SITE:Lax}
+  websocket:
+    enabled: ${WEBSOCKET_ENABLED:true}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:8080}
+  file:
+    storage-path: ${FILE_STORAGE_PATH:}
+  group-file:
+    storage-path: ${GROUP_FILE_STORAGE_PATH:}
+
+# AI配置 - 可选择不同的AI服务商
+ai:
+  # 当前使用的AI服务: baidu, zhipu, qwen
+  provider: ${AI_PROVIDER:zhipu}
+  
+  # 百度文心一言AI配置（已达上限）
+  baidu:
+    api-key: ${BAIDU_AI_API_KEY:}
+    model: ${BAIDU_AI_MODEL:ernie-3.5-8k-preview}
+    api-url: ${BAIDU_AI_API_URL:https://qianfan.baidubce.com/v2/chat/completions}
+  
+  # 智谱AI配置（推荐 - 免费额度充足）
+  zhipu:
+    api-key: ${ZHIPU_AI_API_KEY:}
+    model: ${ZHIPU_AI_MODEL:glm-4-flash}
+    api-url: ${ZHIPU_AI_API_URL:https://open.bigmodel.cn/api/paas/v4/chat/completions}
+  
+  # 阿里通义千问配置（备选）
+  qwen:
+    api-key: ${QWEN_AI_API_KEY:}
+    model: ${QWEN_AI_MODEL:qwen-turbo}
+    api-url: ${QWEN_AI_API_URL:https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation}

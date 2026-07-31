@@ -1,0 +1,18 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+/*把所有的元素变成盒状模型*/
+* {
+    /*外边距不会额外占用1px的像素*/
+    box-sizing: border-box;
+}
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: currentColor;
+}

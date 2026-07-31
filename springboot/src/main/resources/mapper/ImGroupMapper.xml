@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.dao.ImGroupDao">
+
+    <select id="findBySearch" resultType="com.example.entity.ImGroup">
+        select `imgroup`.* from `imgroup`
+        where 1 = 1
+        <if test="search != null and search.groupId != null">
+            and `imgroup`.`group_id` = #{search.groupId}
+        </if>
+        order by `imgroup`.`time` asc
+    </select>
+
+    <select id="searchMessages" resultType="com.example.entity.ImGroup">
+        select `imgroup`.* from `imgroup`
+        where `imgroup`.`group_id` = #{groupId}
+        and `imgroup`.`content` like concat('%', #{keyword}, '%')
+        and `imgroup`.`recalled` != 1
+        order by `imgroup`.`time` asc
+    </select>
+
+</mapper>

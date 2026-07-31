@@ -1,0 +1,29 @@
+.DS_Store
+.idea/
+*.iml
+*.log
+.env
+.env.*
+!**/.env.example
+
+# 根目录 SQL 均为历史手工脚本或本地数据快照；正式结构只使用 Flyway migrations
+/*.sql
+
+springboot/target/
+springboot/.env
+springboot/file/
+springboot/files/
+
+vue/node_modules/
+vue/dist/
+vue/.env.local
+vue/.env.*.local
+
+# 已由 SVG/CSS 替代的旧前端资源，仅保留在本地，不发布到仓库
+vue/public/favicon.ico
+vue/src/assets/login_bg.jpg
+vue/src/assets/logo.png
+vue/src/assets/fonts/
+
+file/
+files/
